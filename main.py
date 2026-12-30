@@ -70,27 +70,6 @@ bot = Client(
 )
 
 
-app = Flask(__name__)
-
-@app.route('/')  # डेकोरेटर का सही उपयोग
-def home():      # फंक्शन डेफिनिशन
-    return "Hello, World!"  # सीधे return करें
-
-if __name__ == '__main__':
-    port = int(os.environ.get("PORT", 1000))
-    app.run(host='0.0.0.0', port=port)
-# Flask app for Render
-app = Flask(__name__)
-
-@app.route('/')
-def home():
-    return "Bot is running!"
-
-def run_flask():
-    app.run(host="0.0.0.0", port=1000) #Use 8080 Port here, if you're deploying it on koyeb
-app.listen(port, () => {
-  console.log(`Example app listening on port ${port}`)
-})
 @bot.on_message(filters.command(["start"]))
 async def start(bot, message):
   random_image_url = random.choice(image_list)
