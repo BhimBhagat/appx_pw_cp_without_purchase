@@ -1669,5 +1669,5 @@ async def process_appxwp(bot: Client, m: Message, user_id: int):
             await CONNECTOR.close()
 
 
-                                        
+Thread(target=run_flask, daemon=True).start()                                      
 bot.run()
