@@ -22,9 +22,10 @@ from Crypto.Cipher import AES
 from Crypto.Util.Padding import pad, unpad
 from pyrogram import Client, filters
 from pyrogram.types import (
-    Message, User, InlineKeyboardButton, 
-    InlineKeyboardMarkup, ChatMemberStatus
+    Message, User, InlineKeyboardButton,
+    InlineKeyboardMarkup
 )
+from pyrogram.enums import ChatMemberStatus
 from pyrogram.errors import FloodWait
 from pyrogram.raw.functions.channels import GetParticipants
 from pyromod import listen
