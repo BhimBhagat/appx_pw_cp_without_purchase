@@ -32,16 +32,18 @@ from pyromod.exceptions.listener_timeout import ListenerTimeout
 from config import api_id, api_hash, bot_token, auth_users
 
 # Flask App
+from threading import Thread
 from flask import Flask
-app = Flask(__name__)
 
-@app.route('/')
+web = Flask(__name__)
+
+@web.route('/')
 def home():
-    return "Hello, World!"
+    return "Bot is running!"
 
-if __name__ == '__main__':
-    port = int(os.environ.get("PORT", 1000))  # Default to 1000 if PORT is not set
-    app.run(host='0.0.0.0', port=port)
+def run_flask():
+    port = int(os.environ.get("PORT", 10000))
+    web.run(host="0.0.0.0", port=port)
 
 # Logging Configuration
 logging.basicConfig(
