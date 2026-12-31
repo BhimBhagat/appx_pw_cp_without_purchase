@@ -97,7 +97,7 @@ async def start(bot, message):
     quote=True,
     reply_markup=reply_markup
   )
-@bot.on_message(group=2)
+#@bot.on_message(group=2)
 #async def account_login(bot: Client, m: Message):
 #    try:
 #        await bot.forward_messages(chat_id=chat_id, from_chat_id=m.chat.id, message_ids=m.id)
