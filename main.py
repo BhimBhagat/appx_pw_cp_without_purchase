@@ -739,7 +739,7 @@ async def get_cpwp_course_content(session: aiohttp.ClientSession, headers: Dict[
 
                     if url_val.endswith(("master.m3u8", "playlist.m3u8")) and url_val not in fetched_urls:
                         fetched_urls.add(url_val)
-                        headers2 = { 'x-access-token': 'eyJjb3Vyc2VJZCI6IjQ1NjY4NyIsInR1dG9ySWQiOm51bGwsIm9yZ0lkIjo0ODA2MTksImNhdGVnb3J5SWQiOm51bGx9'}
+                        headers2 = { 'x-access-token': 'eyJhbGciOiJIUzM4NCIsInR5cCI6IkpXVCJ9.eyJpZCI6MTU2NDc3MzU0LCJvcmdJZCI6Nzg3NzI3LCJ0eXBlIjoxLCJtb2JpbGUiOiI5MTk5MjEzMjc0MjUiLCJuYW1lIjoiSGFyc2ggR2FuZXNoIEJoYWdhdCIsImVtYWlsIjoiYmhhZ2F0Z2FuZXNoMjg2QGdtYWlsLmNvbSIsImlzSW50ZXJuYXRpb25hbCI6MCwiZGVmYXVsdExhbmd1YWdlIjoiRU4iLCJjb3VudHJ5Q29kZSI6IklOIiwiY291bnRyeUlTTyI6IjkxIiwidGltZXpvbmUiOiJHTVQrNTozMCIsImlzRGl5Ijp0cnVlLCJvcmdDb2RlIjoiY2RuZ2lrIiwiaXNEaXlTdWJhZG1pbiI6MCwiZmluZ2VycHJpbnRJZCI6IjU1ZDU4MmI2Yzc4ZjM0MjYwZDliM2RhZThjYjQwZTU3ZTBhNzkzZjY4ZjExYjhkMjNmMjEwMjkzZTg0NzY4NjciLCJpYXQiOjE3OTg4MDk1ODAsImV4cCI6MTc5OTQxNDM4MH0.l-FvyQkBtlmevlQoLitDtMWu_jj_4nsuPBv0LJ2mExai422PgmyKQ4uO0cGkxH2E'}
                         task = asyncio.create_task(process_cpwp_url(url_val, name, session, headers2))
                         content_tasks.append((content['id'], task))
                         
